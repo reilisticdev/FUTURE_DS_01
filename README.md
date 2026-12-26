@@ -1,40 +1,58 @@
-📊 Business Sales Performance Analytics
-Future Interns: Data Science & Analytics Internship (Task 01) Intern Name: Reilyn Kevin Naidoo
+# Sales data prepared in pandas
 
-Intern ID: FIT/JAN26/DS11697
+Task 1 of my Data Science and Analytics internship at Future Interns, January 2026.
 
-📌 Project Overview
-This project involves a comprehensive analysis of retail sales data to identify key revenue drivers, profitability trends, and regional performance. By transforming raw business data into an interactive executive dashboard, this analysis provides actionable recommendations to optimise business growth and operational efficiency.
+I took four years of orders from a shop, prepared them in pandas and loaded them into Power BI. The preparation holds up. The dashboard has mistakes, and I list them below.
 
-📂 Repository Structure
-The project is organised into a clean, professional directory structure:
+**The data:** the public Superstore sample, a made-up US retailer. 9,994 order lines from 5,009 orders, January 2014 to December 2017.
 
-data: Contains the raw Sample - Superstore.csv and the cleaned powerbi_sales_model.csv.
+## What I did
 
-notebook: Contains task1_sales_analysis.ipynb, the Python script used for ETL (Extract, Transform, Load) processes.
+In [`notebooks/sales_analysis.ipynb`](notebooks/sales_analysis.ipynb):
 
-powerbi: Contains the final .pbix dashboard file.
+- read the file with the right text encoding and tidied the column names
+- turned the order and ship dates into real dates
+- added the year, quarter, month and month name
+- worked out the profit margin on each line
+- checked for duplicate rows (there were none) and missing values
+- exported a 24-column table for Power BI
 
-visuals: Includes exported charts and a full-page screenshot of the dashboard.
+## What the data says
 
-README.md: Project documentation and executive summary.
+| Category | Sales | Profit | Margin |
+|---|---:|---:|---:|
+| Technology | $836,154 | $145,455 | 17.4% |
+| Office Supplies | $719,047 | $122,491 | 17.0% |
+| Furniture | $742,000 | $18,451 | 2.5% |
+| **Total** | **$2,297,201** | **$286,397** | **12.5%** |
 
-🛠️ Data Pipeline & Tools
-To ensure data integrity and professional reporting, the following tools were utilised:
+- **Furniture sells well and keeps almost nothing.** Tables alone lost $17,725.
+- **Big discounts lose money.** Order lines discounted by more than 20% lost $135,376 between them.
+- **The Central region is the weakest for profit,** with a 7.9% margin against 14.9% in the West.
 
-Python (Pandas & NumPy): Used for robust data cleaning, handling text encoding, and creating advanced business metrics such as Profit Margin.
+I recalculated these figures from the data in December 2026. They are not read off the dashboard.
 
-VS Code: The primary development environment for writing Python scripts and managing version control.
+## What is wrong with the dashboard
 
-Power BI Desktop: Used for advanced data modeling and creating a "client-ready" interactive dashboard.
+`powerbi/Task1_Business_Sales_Performance.pbix` has several visuals I set up badly:
 
-🔍 Analysis Highlights (Task 1 Requirements)
-The analysis successfully addresses the following business questions:
+- "Profit by Region" and "Sales Trend" count order lines. They should add up money.
+- "Category Performance" shows months, not categories.
+- The Sales, Profit and Profit Margin cards show single rows, which is why Sales reads $0 or $1.
+- The trend is sorted by size, so the months are out of order.
 
-Revenue Trends: A time-series analysis of sales across months and years.
+Please use the table above and not the screenshots in `visuals/`. The fix is to sum sales and profit in every visual, put category on the category chart, and sort the trend by month number.
 
-Top Products: Identification of high-revenue and high-volume items.
+## Files
 
-Profitability: Breakdown of profit margins by Category, Sub-Category, and Region.
+| Path | What it is |
+|---|---|
+| `data/Sample - Superstore.csv` | The original data |
+| `notebooks/sales_analysis.ipynb` | The pandas preparation |
+| `powerbi/powerbi_sales_model.csv` | The prepared table |
+| `powerbi/Task1_Business_Sales_Performance.pbix` | The dashboard, with the problems above |
+| `visuals/` | Screenshots of that dashboard |
 
-Growth Areas: Data-driven identification of underperforming markets and high-potential segments.
+**Tools:** Python, pandas, NumPy, Power BI Desktop, VS Code
+
+See it with my other data projects: [reilyn-naidoo.vercel.app/projects/data-analytics](https://reilyn-naidoo.vercel.app/projects/data-analytics)
